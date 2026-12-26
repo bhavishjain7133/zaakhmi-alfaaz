@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/poems';
+---
+<Base title="Not found">
+  <main style="text-align:center;padding:120px 24px">
+    <p style="font-family:var(--display);font-style:italic;font-size:34px;margin:0">This page has no poem.</p>
+    <p><a href={url()}>Back to all poems</a></p>
+  </main>
+</Base>

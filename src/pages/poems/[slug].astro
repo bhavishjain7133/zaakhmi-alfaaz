@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { poemsByGenre, cleanBody, slugOf, site, url, type Poem } from '../../lib/poems';
+
+export async function getStaticPaths() {
+  const genres = await poemsByGenre();
+  return genres.flatMap((g) =>
+    g.poems.map((p, i) => ({
+      params: { slug: slugOf(p) },
+      props: {
+        poem: p,
+        genre: g.name,
+        prev: g.poems[i - 1] ?? null,
+        next: g.poems[i + 1] ?? null,
+      },
+    }))
+  );
+}
+
+interface Props { poem: Poem; genre: string; prev: Poem | null; next: Poem | null }
+const { poem, genre, prev, next } = Astro.props;
+const body = cleanBody(poem);
+const first = body.split('\n').filter(Boolean).slice(0, 2).join(' / ');
+---
+<Base title={poem.data.title} description={first}>
+  <nav class="top"><a href={url()}>← {site.title}</a></nav>
+
+  <article class="page">
+    <div class="genre">{genre}</div>
+    <h1>{poem.data.title}</h1>
+    <div class="ornament" aria-hidden="true">· · ·</div>
+    <div class="poem">{body}</div>
+    {poem.data.note && <p class="pnote">{poem.data.note}</p>}
+    <p class="sig">— भविश{poem.data.date && <span class="date"> · {poem.data.date}</span>}</p>
+  </article>
+
+  <nav class="pager" aria-label={`More in ${genre}`}>
+    <div>{prev && <a href={url(`poems/${slugOf(prev)}/`)}><span class="lbl">पिछली</span><br />{prev.data.title}</a>}</div>
+    <div class="right">{next && <a href={url(`poems/${slugOf(next)}/`)}><span class="lbl">अगली</span><br />{next.data.title}</a>}</div>
+  </nav>
+</Base>
+
+<style>
+  .top { max-width: 720px; margin: 0 auto; padding: 28px 28px 0; font-size: 15px; }
+  .top a { text-decoration: none; color: var(--ink-soft); }
+  .top a:hover { color: var(--accent); }
+
+  .page {
+    max-width: 640px;
+    margin: 40px auto 0;
+    padding: 64px 64px 56px;
+    background: var(--paper-2);
+    border: 0.5px solid var(--rule);
+    box-shadow: 0 1px 0 #e9e0d0, 0 24px 48px -32px rgba(60, 40, 20, 0.3);
+  }
+  .genre { text-align: center; color: var(--accent); font-size: 16px; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 44px);
+    line-height: 1.3;
+    text-align: center;
+    margin: 10px 0 0;
+  }
+  .ornament { margin: 22px 0 34px; }
+  .poem {
+    white-space: pre-wrap;
+    font-size: 19px;
+    line-height: 1.95;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+  }
+  .pnote { text-align: center; color: var(--ink-soft); font-style: italic; font-size: 16px; margin: 32px 0 0; }
+  .sig { text-align: center; color: var(--ink-soft); font-size: 16px; margin: 40px 0 0; }
+  .date { font-style: italic; }
+  .lbl { font-size: 13px; color: var(--accent); }
+
+  .pager {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px 8px 72px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    font-size: 17px;
+  }
+  .pager a { text-decoration: none; }
+  .pager a:hover { color: var(--accent); }
+  .pager .right { text-align: right; }
+
+  @media (max-width: 680px) {
+    .page { margin: 20px 14px 0; padding: 40px 26px 40px; }
+    .poem { font-size: 18px; }
+  }
+</style>

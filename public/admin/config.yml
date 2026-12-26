@@ -1,0 +1,66 @@
+# Settings for the /admin editor. You never need to touch this file.
+backend:
+  name: github
+  repo: bhavishjain7133/zaakhmi-alfaaz
+  branch: main
+  commit_messages:
+    create: 'Add poem: {{slug}}'
+    update: 'Update poem: {{slug}}'
+    delete: 'Remove poem: {{slug}}'
+
+media_folder: public/images
+public_folder: /zaakhmi-alfaaz/images
+site_url: https://bhavishjain7133.github.io/zaakhmi-alfaaz/
+logo_url: /zaakhmi-alfaaz/favicon.svg
+
+collections:
+  - name: poems
+    label: Poems
+    label_singular: Poem
+    description: 'Paste a poem exactly as you wrote it. Line breaks and blank lines between stanzas are kept.'
+    folder: src/content/poems
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    summary: '{{title}}  ·  {{genre}}'
+    sortable_fields: ['title', 'genre', 'date']
+    view_groups:
+      - { label: Genre, field: genre }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Genre
+        name: genre
+        widget: relation
+        collection: settings
+        file: site
+        search_fields: ['genres.*.name']
+        display_fields: ['genres.*.name']
+        value_field: 'genres.*.name'
+        hint: 'To add or rename a genre, go to Site settings.'
+      - { label: 'Written (year or date, optional)', name: date, widget: string, required: false }
+      - { label: 'Small note under the poem (optional)', name: note, widget: string, required: false, hint: 'e.g. a dedication' }
+      - { label: 'Hide from the site', name: hidden, widget: boolean, default: false, required: false, hint: 'Keep a draft here without showing it.' }
+      - { label: Poem, name: body, widget: text }
+
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: 'Name, subtitle and genres'
+        file: src/data/settings.json
+        format: json
+        fields:
+          - { label: 'Site name (Hindi)', name: title, widget: string }
+          - { label: 'Site name (English letters)', name: name, widget: string }
+          - { label: 'Line under the name', name: subtitle, widget: string }
+          - { label: 'Short note on the home page (optional)', name: note, widget: text, required: false }
+          - label: 'Genres (shown in this order; drag to reorder)'
+            name: genres
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { label: Genre name, name: name, widget: string }
+              - { label: 'English word shown beside it (optional)', name: gloss, widget: string, required: false }

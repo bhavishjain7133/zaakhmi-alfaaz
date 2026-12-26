@@ -1,0 +1,64 @@
+---
+import { site, url } from '../lib/poems';
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/500.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/tiro-devanagari-hindi/400.css';
+import '@fontsource/tiro-devanagari-hindi/400-italic.css';
+interface Props { title?: string; description?: string }
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.title} · ${site.name}`;
+---
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="claude:search" content="Zaakhmi Alfaaz (ज़ख़्मी अल्फ़ाज़), a quiet personal website of Hindi and Hinglish poems, laid out like the contents page of a printed anthology. Poem titles are grouped by genre in columns; hovering a title shows a small paper page with the opening lines, and clicking opens the full poem. Cream paper, Garamond serif type, no comments or likes." />
+  <meta name="description" content={description ?? `${site.title} (${site.name}) — ${site.subtitle}`} />
+  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+</head>
+<body>
+  <slot />
+</body>
+</html>
+
+<style is:global>
+  @view-transition { navigation: auto; }
+
+  :root {
+    --paper: #f6f1e7;
+    --paper-2: #fffdf8;
+    --ink: #2b2621;
+    --ink-soft: #6f655a;
+    --rule: #ddd2c1;
+    --accent: #9a5b3a;
+    --serif: 'EB Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+    --display: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  ::selection { background: #e8d9bf; }
+  .smallcaps {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-family: var(--serif);
+  }
+  .ornament { color: #b8a68a; text-align: center; letter-spacing: 0.6em; user-select: none; }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+</style>
