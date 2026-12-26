@@ -10,6 +10,8 @@ const poems = defineCollection({
     date: z.coerce.string().optional(),
     hidden: z.boolean().optional().default(false),
     note: z.string().optional(),
+    order: z.number().optional(),
+    context: z.string().optional(),
   }),
 });
 

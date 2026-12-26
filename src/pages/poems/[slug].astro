@@ -26,9 +26,10 @@ const first = body.split('\n').filter(Boolean).slice(0, 2).join(' / ');
   <nav class="top"><a href={url()}>← {site.title}</a></nav>
 
   <article class="page">
-    <div class="genre">{genre}</div>
+    <div class="genre">{genre}{poem.data.order && <span> · अध्याय {poem.data.order}</span>}</div>
     <h1>{poem.data.title}</h1>
     <div class="ornament" aria-hidden="true">· · ·</div>
+    {poem.data.context && <p class="ctx"><span>Context</span>{poem.data.context}</p>}
     <div class="poem">{body}</div>
     {poem.data.note && <p class="pnote">{poem.data.note}</p>}
     <p class="sig">— भविश{poem.data.date && <span class="date"> · {poem.data.date}</span>}</p>
@@ -72,6 +73,8 @@ const first = body.split('\n').filter(Boolean).slice(0, 2).join(' / ');
     margin: 0 auto;
     overflow-wrap: anywhere;
   }
+  .ctx { font-style: italic; color: var(--ink-soft); font-size: 17px; line-height: 1.7; max-width: 30em; margin: 0 auto 36px; text-align: center; }
+  .ctx span { display: block; font-style: normal; font-size: 13px; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 4px; }
   .pnote { text-align: center; color: var(--ink-soft); font-style: italic; font-size: 16px; margin: 32px 0 0; }
   .sig { text-align: center; color: var(--ink-soft); font-size: 16px; margin: 40px 0 0; }
   .date { font-style: italic; }

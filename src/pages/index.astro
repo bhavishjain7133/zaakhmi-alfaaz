@@ -14,14 +14,38 @@ const total = genres.reduce((n, g) => n + g.poems.length, 0);
     {genres.length > 1 && (
       <nav class="gnav" aria-label="Genres">
         {genres.map((g, i) => (
-          <a href={`#${genreId(g.name, i)}`}>{g.name}<span>{g.poems.length}</span></a>
+          <a href={`#${genreId(g.name, i)}`} class={g.featured ? 'feat' : ''}>{g.featured && '✨ '}{g.name}<span>{g.poems.length}</span></a>
         ))}
       </nav>
     )}
   </header>
 
   <main class="contents" aria-label="Contents">
-    {genres.map((g, i) => (
+    {genres.map((g, i) => g.featured ? (
+      <section class="genre featured" id={genreId(g.name, i)}>
+        <div class="badge">✨ Premium collection</div>
+        <h2 class="fhead"><span class="gname">{g.name}</span></h2>
+        {g.gloss && <p class="fgloss">{g.gloss}</p>}
+        <ol class="chapters">
+          {g.poems.map((p, k) => {
+            const pv = previewLines(p);
+            return (
+              <li>
+                <span class="num">अध्याय {p.data.order ?? k + 1}</span>
+                <a class="title" href={url(`poems/${slugOf(p)}/`)}>{p.data.title}</a>
+                <template>
+                  <div class="pv-genre">{g.name} · अध्याय {p.data.order ?? k + 1}</div>
+                  <div class="pv-title">{p.data.title}</div>
+                  {p.data.context && <div class="pv-ctx">{p.data.context}</div>}
+                  <div class="pv-body">{pv.text}</div>
+                  {pv.more && <div class="pv-more">…</div>}
+                </template>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ) : (
       <section class="genre" id={genreId(g.name, i)}>
         <h2>
           <span class="gname">{g.name}</span>
@@ -101,6 +125,24 @@ const total = genres.reduce((n, g) => n + g.poems.length, 0);
   }
   .title:hover, .title:focus-visible { background-size: 100% 1px; color: var(--accent); }
   .empty { text-align: center; color: var(--ink-soft); }
+
+  .gnav a.feat { color: var(--accent); }
+  .featured {
+    margin: 32px -8px 8px; padding: 44px 40px 40px;
+    background: var(--paper-2); border: 0.5px solid var(--rule);
+    box-shadow: 0 1px 0 #e9e0d0, 0 24px 48px -36px rgba(60, 40, 20, 0.35);
+    text-align: center;
+  }
+  .badge { display: inline-block; font-size: 13px; letter-spacing: 0.06em; color: var(--accent); border: 0.5px solid var(--accent); border-radius: 999px; padding: 3px 14px; }
+  .fhead { display: block !important; margin: 14px 0 0 !important; }
+  .fhead::before, .fhead::after { display: none; }
+  .fhead .gname { font-size: 40px; color: var(--ink); }
+  .fgloss { font-style: italic; color: var(--ink-soft); margin: 4px 0 28px; font-size: 17px; }
+  ol.chapters { columns: 2 280px; column-gap: 56px; text-align: left; max-width: 760px; margin: 0 auto; }
+  ol.chapters li { display: flex; align-items: baseline; gap: 14px; padding: 2px 0; }
+  .num { flex: none; width: 4.6em; font-size: 14px; color: var(--accent); }
+  :global(.pv-ctx) { font-style: italic; color: var(--ink-soft); font-size: 14px; line-height: 1.6; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 0.5px solid var(--rule); }
+  @media (max-width: 560px) { .featured { margin: 24px -10px 0; padding: 32px 20px 28px; } .fhead .gname { font-size: 32px; } }
   .foot { text-align: center; color: var(--ink-soft); font-size: 14px; padding: 0 24px 56px; }
 
   /* Hover preview: a small page beside the title you point at */

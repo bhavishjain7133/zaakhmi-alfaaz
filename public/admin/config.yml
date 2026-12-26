@@ -40,6 +40,8 @@ collections:
         value_field: 'genres.*.name'
         hint: 'To add or rename a genre, go to Site settings.'
       - { label: 'Written (year or date, optional)', name: date, widget: string, required: false }
+      - { label: 'Chapter number (only for a series, optional)', name: order, widget: number, value_type: int, required: false }
+      - { label: 'Context shown above the poem (optional)', name: context, widget: text, required: false }
       - { label: 'Small note under the poem (optional)', name: note, widget: string, required: false, hint: 'e.g. a dedication' }
       - { label: 'Hide from the site', name: hidden, widget: boolean, default: false, required: false, hint: 'Keep a draft here without showing it.' }
       - { label: Poem, name: body, widget: text }
@@ -64,3 +66,4 @@ collections:
             fields:
               - { label: Genre name, name: name, widget: string }
               - { label: 'English word shown beside it (optional)', name: gloss, widget: string, required: false }
+              - { label: 'Show as premium collection', name: featured, widget: boolean, required: false, default: false }

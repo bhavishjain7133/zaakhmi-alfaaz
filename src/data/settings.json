@@ -4,11 +4,34 @@
   "subtitle": "poems by Bhavish Jain",
   "note": "",
   "genres": [
-    { "name": "मोहब्बत", "gloss": "Love" },
-    { "name": "ज़ख़्म", "gloss": "Heartbreak" },
-    { "name": "ज़िंदगी", "gloss": "Life" },
-    { "name": "घर", "gloss": "Home" },
-    { "name": "दोस्ती", "gloss": "Friendship" },
-    { "name": "अविरल के लिए", "gloss": "For Aviral" }
+    {
+      "name": "ख़्वाब और घर",
+      "gloss": "Muje jaldi \"Bada\" hona tha · Phase 1",
+      "featured": true
+    },
+    {
+      "name": "मोहब्बत",
+      "gloss": "Love"
+    },
+    {
+      "name": "ज़ख़्म",
+      "gloss": "Heartbreak"
+    },
+    {
+      "name": "ज़िंदगी",
+      "gloss": "Life"
+    },
+    {
+      "name": "घर",
+      "gloss": "Home"
+    },
+    {
+      "name": "दोस्ती",
+      "gloss": "Friendship"
+    },
+    {
+      "name": "अविरल के लिए",
+      "gloss": "For Aviral"
+    }
   ]
 }

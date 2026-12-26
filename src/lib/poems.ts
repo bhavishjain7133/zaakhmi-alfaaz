@@ -31,6 +31,14 @@ export function previewLines(p: Poem, max = 12) {
 }
 
 const byTitle = (a: Poem, b: Poem) => a.data.title.localeCompare(b.data.title, 'hi');
+/** Numbered poems (chapters) go in their order; the rest alphabetically. */
+const byOrder = (a: Poem, b: Poem) =>
+  (a.data.order ?? 1e9) - (b.data.order ?? 1e9) || byTitle(a, b);
+
+/** Number of poems shown on the site. */
+export async function poemCount() {
+  return (await getCollection('poems')).filter((p) => !p.data.hidden).length;
+}
 
 /** Visible poems grouped by genre, in the order set in settings. */
 export async function poemsByGenre() {
@@ -44,13 +52,15 @@ export async function poemsByGenre() {
       known.add(p.data.genre.toLowerCase());
     }
   }
-  const glossOf = (n: string) =>
-    (settings.genres as { name: string; gloss?: string }[]).find((g) => g.name.toLowerCase() === n.toLowerCase())?.gloss ?? '';
+  type G = { name: string; gloss?: string; featured?: boolean };
+  const find = (n: string) => (settings.genres as G[]).find((g) => g.name.toLowerCase() === n.toLowerCase());
+  const glossOf = (n: string) => find(n)?.gloss ?? '';
   return order
     .map((name) => ({
       name,
       gloss: glossOf(name),
-      poems: all.filter((p) => p.data.genre.toLowerCase() === name.toLowerCase()).sort(byTitle),
+      featured: !!find(name)?.featured,
+      poems: all.filter((p) => p.data.genre.toLowerCase() === name.toLowerCase()).sort(byOrder),
     }))
     .filter((g) => g.poems.length > 0);
 }

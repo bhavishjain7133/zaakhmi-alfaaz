@@ -1,5 +1,5 @@
 ---
-import { site, url } from '../lib/poems';
+import { site, url, poemCount } from '../lib/poems';
 import '@fontsource/eb-garamond/400.css';
 import '@fontsource/eb-garamond/400-italic.css';
 import '@fontsource/eb-garamond/500.css';
@@ -9,6 +9,7 @@ import '@fontsource/tiro-devanagari-hindi/400.css';
 import '@fontsource/tiro-devanagari-hindi/400-italic.css';
 interface Props { title?: string; description?: string }
 const { title, description } = Astro.props;
+const count = await poemCount();
 const pageTitle = title ? `${title} · ${site.name}` : `${site.title} · ${site.name}`;
 ---
 <!doctype html>
@@ -22,6 +23,7 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.title} · ${site.
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
 </head>
 <body>
+  <a class="count" href={url()} title={`${count} poems`} aria-label={`${count} poems`}><span aria-hidden="true">✍️</span> {count}</a>
   <slot />
 </body>
 </html>
@@ -60,5 +62,16 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.title} · ${site.
     font-family: var(--serif);
   }
   .ornament { color: #b8a68a; text-align: center; letter-spacing: 0.6em; user-select: none; }
+  .count {
+    position: fixed; top: 16px; right: 18px; z-index: 20;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px 6px 12px;
+    background: var(--paper-2); border: 0.5px solid var(--rule); border-radius: 999px;
+    box-shadow: 0 6px 18px -12px rgba(60, 40, 20, 0.4);
+    font-family: var(--serif); font-size: 17px; color: var(--ink); text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .count:hover { color: var(--accent); }
+  @media (max-width: 560px) { .count { top: 10px; right: 10px; font-size: 15px; padding: 4px 11px 4px 9px; } }
   :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 </style>
